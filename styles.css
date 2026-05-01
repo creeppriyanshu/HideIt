@@ -1,0 +1,146 @@
+:root {
+  color-scheme: light dark;
+  --bg: #0f172a;
+  --panel: #111827;
+  --text: #e5e7eb;
+  --muted: #9ca3af;
+  --accent: #22d3ee;
+  --danger: #f87171;
+  --ok: #34d399;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: linear-gradient(180deg, #020617 0%, #0f172a 100%);
+  color: var(--text);
+}
+
+.container {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+header {
+  margin-bottom: 1rem;
+}
+
+h1 {
+  margin-bottom: 0.25rem;
+}
+
+.card {
+  background: color-mix(in srgb, var(--panel) 88%, black);
+  border: 1px solid #374151;
+  border-radius: 12px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+.form-grid {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.dropzone {
+  border: 1px dashed #6b7280;
+  border-radius: 8px;
+  padding: 0.9rem;
+  text-align: center;
+  color: var(--muted);
+  background: #0b1220;
+  margin-bottom: 0.75rem;
+}
+
+.dropzone.active {
+  border-color: var(--accent);
+  color: #d1fae5;
+  background: #0f2330;
+}
+
+label {
+  display: grid;
+  gap: 0.4rem;
+  font-size: 0.95rem;
+}
+
+input,
+textarea,
+button,
+.button {
+  border-radius: 8px;
+  border: 1px solid #4b5563;
+  background: #0b1220;
+  color: var(--text);
+  padding: 0.6rem 0.7rem;
+  font-size: 0.95rem;
+}
+
+textarea {
+  resize: vertical;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-top: 0.8rem;
+}
+
+button,
+.button {
+  cursor: pointer;
+  background: #0e7490;
+  border-color: #0891b2;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.button.secondary {
+  background: #374151;
+  border-color: #4b5563;
+}
+
+.button.disabled {
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+.status {
+  min-height: 1.2rem;
+  color: var(--muted);
+  margin-top: 0.65rem;
+}
+
+.status.ok {
+  color: var(--ok);
+}
+
+.status.error {
+  color: var(--danger);
+}
+
+.hint {
+  color: var(--muted);
+}
+
+.diff-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.8rem;
+}
+
+canvas {
+  width: 100%;
+  max-height: 250px;
+  border: 1px solid #4b5563;
+  border-radius: 8px;
+  background: #111827;
+}

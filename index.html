@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HideIt - Steganography App</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header>
+        <h1>HideIt</h1>
+        <p>Hide and reveal secret messages inside images using LSB steganography.</p>
+      </header>
+
+      <section class="card">
+        <h2>Encode</h2>
+        <div id="encodeImageDrop" class="dropzone">
+          Drop carrier image here (PNG/JPG) or use file picker below
+        </div>
+        <div class="form-grid">
+          <label>
+            Carrier image (PNG/JPG)
+            <input id="encodeImageInput" type="file" accept="image/png,image/jpeg" />
+          </label>
+
+          <label>
+            Secret message
+            <textarea id="secretMessage" rows="5" placeholder="Type your secret here..."></textarea>
+          </label>
+
+          <label>
+            Or upload text file
+            <input id="textFileInput" type="file" accept=".txt,text/plain" />
+          </label>
+          <div id="textFileDrop" class="dropzone">
+            Drop a `.txt` file here (optional)
+          </div>
+
+          <label>
+            Password (optional AES encryption)
+            <input id="encodePassword" type="password" placeholder="Leave empty for no encryption" />
+          </label>
+        </div>
+
+        <div class="actions">
+          <button id="encodeBtn" type="button">Encode Message</button>
+          <a id="downloadLink" class="button secondary disabled" download="hideit-encoded.png">Download Encoded Image</a>
+        </div>
+        <p id="encodeStatus" class="status"></p>
+      </section>
+
+      <section class="card">
+        <h2>Decode</h2>
+        <div id="decodeImageDrop" class="dropzone">
+          Drop encoded image here (PNG/JPG) or use file picker below
+        </div>
+        <div class="form-grid">
+          <label>
+            Steganographic image
+            <input id="decodeImageInput" type="file" accept="image/png,image/jpeg" />
+          </label>
+
+          <label>
+            Password (if used)
+            <input id="decodePassword" type="password" placeholder="Enter password if the message is encrypted" />
+          </label>
+        </div>
+
+        <div class="actions">
+          <button id="decodeBtn" type="button">Decode Message</button>
+        </div>
+        <p id="decodeStatus" class="status"></p>
+        <label>
+          Revealed message
+          <textarea id="decodedMessage" rows="5" readonly placeholder="Decoded message will appear here..."></textarea>
+        </label>
+      </section>
+
+      <section class="card">
+        <h2>Visual Diff (Original vs Encoded)</h2>
+        <p class="hint">
+          White pixels indicate channel-level changes made by LSB embedding.
+        </p>
+        <div class="diff-grid">
+          <canvas id="originalCanvas"></canvas>
+          <canvas id="encodedCanvas"></canvas>
+          <canvas id="diffCanvas"></canvas>
+        </div>
+      </section>
+    </main>
+
+    <script src="./app.js?v=3"></script>
+  </body>
+</html>
